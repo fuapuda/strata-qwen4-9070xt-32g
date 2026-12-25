@@ -1,0 +1,52 @@
+{
+  "exe": "component:strata-q4-lite",
+  "args": [
+    "--pack", "<PACK_DIR>",
+    "--native", "<TRUNK_GGUF>",
+    "--native-dense-gguf", "<TRUNK_GGUF>",
+    "--ple-gguf", "<PLE_GGUF>",
+    "--expert-profile", "<PROFILE_BIN>",
+    "--expert-cache", "auto",
+    "--ple-io", "mmap",
+    "--gpu", "0",
+    "--kv", "int8",
+    "--max-context", "131072",
+    "--kv-grow",
+    "--vision",
+    "--spec", "2",
+    "--spec-min-p", "0.5",
+    "--prefill", "auto",
+    "--vram-reserve-mib", "1536",
+    "--host-core", "last",
+    "--prompt-cache", "4",
+    "--prompt-cache-tail",
+    "--conversation-cache-mib", "0"
+  ],
+  "cwd": "<CONTROL_DIR>",
+  "tokenizer": "<PACK_DIR>\\tokenizer",
+  "model_name": "qwen4-35b-a3b-ud-iq4_xs",
+  "arch": "qwen4exp_q4_lite",
+  "log": "<LOG_PATH>",
+  "lib_dirs": [],
+  "port": 8080,
+  "drafting": "off",
+  "effort": "high",
+  "thinking": "on",
+  "backend": "hip",
+  "vision": {
+    "mmproj": "<MMPROJ>",
+    "model": "<TRUNK_GGUF>",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 8,
+    "elastic": true
+  },
+  "qwen4_mtp": "<MTP_RT>",
+  "qwen4_mtp_mode": "auto",
+  "qwen4_mtp_spec": 2,
+  "env": {
+    "STRATA_CACHE_MESSAGE_BOUNDARY": "1",
+    "STRATA_RAM_KEEP_GIB": "4",
+    "STRATA_RESIDENT_HEADROOM_GIB": "0"
+  }
+}
