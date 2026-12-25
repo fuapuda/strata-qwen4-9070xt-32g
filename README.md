@@ -7,6 +7,7 @@
 | 指标 | 数值 |
 |---|---|
 | decode（预热后） | **94.5 tok/s** |
+| decode（长会话高缓存复用，见截图） | **131.1 tok/s**（4.7k tokens / 48.5 s） |
 | decode（冷启动/切话题） | 58.6 tok/s |
 | 专家 SSD 读盘（decode 路径） | **0**（file tier 0.0 GiB） |
 | 专家命中率 | 82.7% → 89.6%（随预热爬升） |
@@ -21,7 +22,7 @@
 
 - **硬件**：AMD RX 9070 XT 16GB / Ryzen 7 9700X / 32GB DDR5 / NVMe / Windows 11
 - **软件**：Strata Desktop **0.2.41** + 推理引擎 **0.1.93**（`strata-q4-lite` 组件，HIP 构建）
-- **模型**：Qwen4-35B-A3B UD-IQ4_XS（Unsloth GGUF 双分片，经 Strata 终端转换为 pack + trunk40 + mtp-rt + expert-profile）
+- **模型**：Qwen4-35B-A3B **UD-IQ4_XS** 档，来源 [SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF)（GGUF 双分片，经 Strata 终端转换为 pack + trunk40 + mtp-rt + expert-profile；转换流程见参考的 wiseaser 仓库）
 
 ## 文件
 
@@ -110,6 +111,7 @@ env STRATA_CACHE_MESSAGE_BOUNDARY=1  多轮/agent 场景消息边界存检查点
 
 ## 参考
 
+- 模型文件：[huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF)（选 UD-IQ4_XS 档）
 - 策略底本：github.com/wiseaser/qwen4-35b-on-8gb-vram-80toks（8GB 卡专机路线，本配置针对 16GB 卡 + 带桌面个人机修正）
 - 调优清单：lcz.me/topic/2578（128GB 机器，32GB 需裁剪）
 - 同内存档实测：cnblogs.com/atom-of-galaxy/p/23982957
